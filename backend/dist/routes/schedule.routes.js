@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const schedule_controller_js_1 = require("../controllers/schedule.controller.js");
+const auth_js_1 = require("../middlewares/auth.js");
+const router = (0, express_1.Router)();
+router.get('/', auth_js_1.authenticateToken, schedule_controller_js_1.getSchedules);
+router.get('/:id', auth_js_1.authenticateToken, schedule_controller_js_1.getScheduleById);
+router.post('/', auth_js_1.authenticateToken, (0, auth_js_1.authorizeRoles)('superadmin', 'admin'), schedule_controller_js_1.createSchedule);
+router.delete('/:id', auth_js_1.authenticateToken, (0, auth_js_1.authorizeRoles)('superadmin', 'admin'), schedule_controller_js_1.deleteSchedule);
+exports.default = router;

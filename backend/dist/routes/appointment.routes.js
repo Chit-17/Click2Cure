@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const appointment_controller_js_1 = require("../controllers/appointment.controller.js");
+const auth_js_1 = require("../middlewares/auth.js");
+const router = (0, express_1.Router)();
+router.get('/', auth_js_1.authenticateToken, appointment_controller_js_1.getAppointments);
+router.post('/', auth_js_1.authenticateToken, (0, auth_js_1.authorizeRoles)('patient'), appointment_controller_js_1.createAppointment);
+router.delete('/:id', auth_js_1.authenticateToken, appointment_controller_js_1.deleteAppointment);
+exports.default = router;
